@@ -549,6 +549,8 @@ const ProjectIssueCard = ({
           alt={architecture.alt}
           width={architecture.width}
           height={architecture.height}
+          /* 카드 본문 폭에 맞춘 크기만 받도록 알려 준다. 없으면 원본 폭(1920) 기준으로 2배(3840)까지 내려받는다 */
+          sizes="(min-width: 1375px) 970px, (min-width: 640px) 70vw, 60vw"
           className="mt-3 h-auto w-full rounded-lg border border-border bg-bg-card"
         />
       )}

@@ -69,7 +69,8 @@ export default function Skills() {
                   >
                     <Image
                       src={item.svg}
-                      alt={item.name}
+                      /* 바로 옆에 기술 이름이 글자로 있으므로 아이콘은 장식으로 둔다(화면 낭독기가 이름을 두 번 읽지 않게) */
+                      alt=""
                       width={24}
                       height={24}
                       style={{ width: 24, height: 24 }}

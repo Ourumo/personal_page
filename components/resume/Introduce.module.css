@@ -11,7 +11,17 @@
   }
 }
 
+/* 이름 · 슬로건 · 소개 문단은 투명도를 건드리지 않고 위치만 움직인다.
+   투명(opacity: 0)인 동안은 브라우저가 LCP(가장 큰 글자가 보인 시각) 후보로 세지 않아,
+   페이드인하면 글자가 이미 그려졌어도 LCP 가 애니메이션이 끝날 때까지 늦춰진다 */
 @keyframes rise {
+  from {
+    transform: translateY(0.75rem);
+  }
+}
+
+/* 작은 요소(역할 라벨 · 링크)는 LCP 후보가 아니라 페이드인을 그대로 둔다 */
+@keyframes fadeRise {
   from {
     opacity: 0;
     transform: translateY(0.75rem);
@@ -33,7 +43,7 @@
   }
 
   .role {
-    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
+    animation: fadeRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
   }
 
   .name {
@@ -49,7 +59,7 @@
   }
 
   .links {
-    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+    animation: fadeRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
   }
 }
 

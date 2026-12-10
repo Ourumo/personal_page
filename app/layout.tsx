@@ -35,6 +35,10 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+  /* Google Search Console 소유권 확인 코드. 공개되는 값이고, 지우면 확인이 풀린다 */
+  verification: {
+    google: 'Xum3qYTvVpRSKgz0Ew2iPIgkl69BInAiEA1aIOURnvQ',
+  },
 };
 
 export default function RootLayout({

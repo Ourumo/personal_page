@@ -4,6 +4,7 @@ import { Geist_Mono } from 'next/font/google';
    글꼴 이름은 'Pretendard Variable' 이고 globals.css 의 --font-sans 가 가리킨다 */
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
@@ -11,8 +12,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: '이규태 - 개인 페이지',
-  description: '이규태의 개인 페이지입니다.',
+  /* og:url, canonical 처럼 절대 주소가 필요한 값을 '/' 같은 상대 경로로 쓸 수 있게 한다 */
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: '%s | 이규태',
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'ko_KR',
+    url: '/',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
